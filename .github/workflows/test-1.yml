@@ -1,0 +1,22 @@
+name: Hello World
+on: [push]
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max 
+jobs:
+  Hello-World-Job:
+    runs-on:
+      - codebuild-githuborgrunner2-${{ github.run_id }}-${{ github.run_attempt }}
+    environment: 
+      name: protection      
+      deployment: false 
+    steps:
+      - run: echo "Hello World!test again in 2026-12-07"
+      - name: Check runner logs
+        run: |
+         echo hello1111111
+         echo $date
+         echo "BUILD_ID=$CODEBUILD_BUILD_ID"
+         echo "WEBHOOK_JOB_ID=$CODEBUILD_WEBHOOK_JOB_ID"
+         echo "INITIATOR=$CODEBUILD_INITIATOR" 
